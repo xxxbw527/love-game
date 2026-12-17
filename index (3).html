@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>邢博为 & 宝宝 · 小狗接爱心</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFF6F8;
+    --bg-dot:#FFD6E2;
+    --card:#FFFFFF;
+    --card-2:#FFF0F3;
+    --ink:#4A2B33;
+    --ink-2:#8A5A67;
+    --pink:#FF7AA2;
+    --pink-deep:#FF5C8A;
+    --pink-soft:#FFD6E2;
+    --mint:#7ED3B2;
+    --mint-bg:#E6F9F0;
+    --lemon:#FFC94D;
+    --lemon-bg:#FFF6D6;
+    --sky:#8ECDF0;
+    --bad:#6B7A90;
+    --shadow:0 10px 30px rgba(255,92,138,.16), 0 2px 8px rgba(74,43,51,.06);
+    --shadow-sm:0 4px 14px rgba(255,92,138,.18);
+    --radius:28px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#2A1E24;
+      --bg-dot:#3D2A33;
+      --card:#3A2A31;
+      --card-2:#43303A;
+      --ink:#FFF0F3;
+      --ink-2:#D8A8B6;
+      --pink:#FF8FAB;
+      --pink-deep:#FF7AA2;
+      --pink-soft:#5A3644;
+      --mint-bg:#24443A;
+      --lemon-bg:#4A3D1F;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --shadow-sm:0 4px 14px rgba(0,0,0,.3);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Baloo 2", system-ui, -apple-system, "PingFang SC","Microsoft YaHei", sans-serif;
+    background:var(--bg);
+    background-image:radial-gradient(var(--bg-dot) 1.6px, transparent 1.7px);
+    background-size:22px 22px;
+    color:var(--ink);
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:520px;margin:0 auto;padding:20px 16px 28px}
+
+  /* header */
+  .hero{
+    position:relative;
+    background:var(--card);
+    border:3px solid var(--pink-soft);
+    border-radius:36px;
+    padding:28px 20px 22px;
+    text-align:center;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .hero::before,.hero::after{
+    content:"";position:absolute;width:90px;height:90px;border-radius:50%;opacity:.55;pointer-events:none;
+  }
+  .hero::before{background:var(--lemon-bg);top:-28px;left:-18px}
+  .hero::after{background:var(--mint-bg);bottom:-34px;right:-10px}
+  .stickers{position:absolute;inset:0;pointer-events:none;font-size:20px}
+  .stickers span{position:absolute;animation:floaty 3.2s ease-in-out infinite}
+  .stickers span:nth-child(1){top:12px;left:16px;animation-delay:0s}
+  .stickers span:nth-child(2){top:14px;right:18px;animation-delay:.6s;font-size:16px}
+  .stickers span:nth-child(3){bottom:14px;left:20px;animation-delay:1.1s;font-size:15px}
+  .stickers span:nth-child(4){bottom:16px;right:22px;animation-delay:.3s}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(5deg)}}
+  .puppy-badge{
+    width:92px;height:92px;margin:2px auto 10px;background:var(--card-2);
+    border:3px dashed var(--pink-soft);border-radius:50%;display:grid;place-items:center;
+    font-size:52px;animation:bob 2.4s ease-in-out infinite;position:relative;z-index:1;
+  }
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  h1{
+    font-family:"ZCOOL KuaiLe","Baloo 2",sans-serif;
+    font-size:clamp(27px,8.2vw,36px);line-height:1.1;margin:0;letter-spacing:.02em;position:relative;z-index:1;white-space:nowrap;
+  }
+  h1 .amp{color:var(--pink-deep);display:inline-block;transform:rotate(-6deg)}
+  .hero-sub{margin:8px 0 0;color:var(--ink-2);font-size:14px;font-weight:600;position:relative;z-index:1}
+  .days-pill{
+    display:inline-flex;align-items:center;gap:8px;margin-top:16px;
+    background:var(--pink-deep);color:#fff;font-weight:800;font-size:15px;
+    padding:10px 18px;border-radius:999px;box-shadow:var(--shadow-sm);position:relative;z-index:1;
+  }
+  .days-pill b{font-size:22px;line-height:1;font-family:"Baloo 2",sans-serif}
+  .since{margin-top:10px;font-size:12px;color:var(--ink-2);font-weight:700;letter-spacing:.08em;position:relative;z-index:1}
+
+  /* game card */
+  .game-card{
+    margin-top:18px;background:var(--card);border:3px solid var(--pink-soft);
+    border-radius:36px;padding:18px 16px 18px;box-shadow:var(--shadow);
+  }
+  .game-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .game-title{font-family:"ZCOOL KuaiLe",sans-serif;font-size:26px;line-height:1.1;margin:0}
+  .game-desc{margin:6px 0 0;color:var(--ink-2);font-size:13.5px;font-weight:600}
+  .badge-live{flex-shrink:0;background:var(--lemon-bg);color:#8A6A12;border:2px solid #FFE29A;font-weight:800;font-size:12px;padding:6px 10px;border-radius:999px;white-space:nowrap}
+  @media (prefers-color-scheme: dark){.badge-live{color:var(--lemon)}}
+
+  .rules{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .rule{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:7px 11px;border-radius:999px;border:2px solid transparent}
+  .rule-pink{background:#FFF0F3;color:#C24365;border-color:#FFD6E2}
+  .rule-gold{background:var(--lemon-bg);color:#8A6A12;border-color:#FFE29A}
+  .rule-bad{background:#EEF2F7;color:#4A5A73;border-color:#DCE6F0}
+  @media (prefers-color-scheme: dark){
+    .rule-pink{background:#4A2E3A;color:#FFB3C6}
+    .rule-bad{background:#2F3A4A;color:#B8C6DA}
+  }
+
+  .hud{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:16px}
+  .hud-box{background:var(--card-2);border-radius:20px;padding:10px 8px;text-align:center;border:2px solid var(--pink-soft)}
+  .hud-label{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--ink-2)}
+  .hud-val{font-size:24px;font-weight:800;line-height:1.1;font-family:"Baloo 2",sans-serif}
+  .hud-val.pink{color:var(--pink-deep)}
+  .time-bar{height:10px;background:var(--pink-soft);border-radius:999px;overflow:hidden;margin-top:10px}
+  .time-bar i{display:block;height:100%;width:100%;background:var(--pink-deep);border-radius:999px;transition:width .25s linear}
+
+  /* play area */
+  .stage{
+    position:relative;margin-top:14px;height:380px;border-radius:26px;overflow:hidden;
+    background:linear-gradient(180deg,#FFF9FB 0%, #FFF0F3 58%, #EAF9F1 100%);
+    border:2.5px dashed #FFB3C6;touch-action:none;user-select:none;cursor:pointer;
+  }
+  @media (prefers-color-scheme: dark){.stage{background:linear-gradient(180deg,#3D2A33 0%, #43303A 58%, #24382F 100%);border-color:#6B4254}}
+  .stage.shake{animation:shake .35s}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+  .cloud-deco{position:absolute;font-size:22px;opacity:.5;pointer-events:none}
+  .ground{position:absolute;left:0;right:0;bottom:0;height:44px;background:rgba(126,211,178,.22);border-top:2px dashed rgba(126,211,178,.5);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-size:11px;font-weight:800;letter-spacing:.14em;color:#3A8A6B}
+  @media (prefers-color-scheme: dark){.ground{color:#7ED3B2}}
+
+  .puppy{
+    position:absolute;bottom:38px;left:50%;width:84px;height:84px;margin-left:-42px;z-index:5;
+    display:grid;place-items:center;pointer-events:none;transition:transform .08s;
+  }
+  .puppy-inner{
+    width:76px;height:76px;background:#fff;border:3px solid var(--pink-soft);border-radius:50%;
+    display:grid;place-items:center;font-size:44px;box-shadow:0 8px 18px rgba(0,0,0,.12);
+  }
+  .puppy.happy .puppy-inner{animation:puppyJump .5s ease}
+  @keyframes puppyJump{0%{transform:translateY(0) scale(1)}30%{transform:translateY(-14px) scale(1.08) rotate(-4deg)}60%{transform:translateY(-4px) scale(1.03)}100%{transform:translateY(0) scale(1)}}
+  .puppy-name{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap}
+
+  .falling{
+    position:absolute;top:-44px;width:44px;height:44px;display:grid;place-items:center;
+    font-size:32px;z-index:4;cursor:pointer;filter:drop-shadow(0 4px 6px rgba(0,0,0,.15));
+    animation:wiggle 0.7s ease-in-out infinite alternate;
+  }
+  @keyframes wiggle{from{rotate:-8deg}to{rotate:8deg}}
+  .falling.gold{font-size:36px;filter:drop-shadow(0 0 10px rgba(255,201,77,.95)) drop-shadow(0 4px 6px rgba(0,0,0,.15))}
+  .falling.bad{font-size:30px;filter:grayscale(.2) drop-shadow(0 4px 6px rgba(0,0,0,.2))}
+  .burst{position:absolute;z-index:6;pointer-events:none;font-size:18px;animation:burstFly .7s ease-out forwards}
+  @keyframes burstFly{to{transform:translate(var(--dx), var(--dy)) scale(1.3);opacity:0}}
+  .score-pop{position:absolute;z-index:7;pointer-events:none;font-weight:800;font-size:18px;animation:popUp .7s ease-out forwards}
+  @keyframes popUp{to{transform:translateY(-28px);opacity:0}}
+
+  .combo-toast{
+    position:absolute;top:12px;left:50%;transform:translateX(-50%) scale(.8);z-index:8;
+    background:var(--pink-deep);color:#fff;font-weight:800;font-size:14px;padding:8px 14px;border-radius:999px;
+    opacity:0;pointer-events:none;white-space:nowrap;box-shadow:var(--shadow-sm);
+  }
+  .combo-toast.show{animation:toastPop 1.1s ease forwards}
+  @keyframes toastPop{0%{opacity:0;transform:translateX(-50%) scale(.7)}15%{opacity:1;transform:translateX(-50%) scale(1.06)}30%{transform:translateX(-50%) scale(1)}75%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-8px) scale(1)}}
+
+  .overlay{
+    position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:20px;background:rgba(255,246,248,.88);backdrop-filter:blur(3px);
+  }
+  @media (prefers-color-scheme: dark){.overlay{background:rgba(42,30,36,.9)}}
+  .overlay.hidden{display:none}
+  .overlay-emoji{font-size:52px;line-height:1}
+  .overlay h3{font-family:"ZCOOL KuaiLe",sans-serif;font-size:24px;margin:10px 0 6px}
+  .overlay p{margin:0;color:var(--ink-2);font-weight:600;font-size:14px;max-width:280px}
+  .result-score{font-size:52px;font-weight:800;line-height:1;color:var(--pink-deep);font-family:"Baloo 2",sans-serif;margin-top:6px}
+  .result-rank{display:inline-block;margin-top:10px;background:var(--lemon);color:#5C4300;font-weight:800;padding:8px 14px;border-radius:999px;font-size:15px}
+  .result-line{margin-top:12px !important;color:var(--ink) !important;font-size:15px !important}
+  .result-meta{margin-top:6px;font-size:13px;color:var(--ink-2);font-weight:700}
+
+  .btn{
+    appearance:none;border:none;cursor:pointer;font-family:inherit;font-weight:800;
+    border-radius:999px;padding:14px 22px;font-size:16px;transition:transform .12s, box-shadow .12s;
+  }
+  .btn:active{transform:scale(.96)}
+  .btn-primary{background:var(--pink-deep);color:#fff;box-shadow:0 8px 20px rgba(255,92,138,.35);margin-top:16px}
+  .btn-primary:hover{transform:translateY(-1px) scale(1.02)}
+  .btn-ghost{background:var(--card);color:var(--ink);border:2.5px solid var(--pink-soft);box-shadow:var(--shadow-sm)}
+  .controls{display:flex;gap:10px;margin-top:16px}
+  .controls .btn{flex:1}
+  .controls .btn-primary{margin-top:0}
+  .hint{text-align:center;color:var(--ink-2);font-size:12.5px;font-weight:600;margin-top:12px}
+  .hint b{color:var(--ink)}
+
+  .ranks{margin-top:16px;background:var(--card-2);border-radius:22px;padding:14px 14px 10px;border:2px solid var(--pink-soft)}
+  .ranks h4{margin:0 0 10px;font-size:13px;letter-spacing:.06em;color:var(--ink-2)}
+  .rank-row{display:flex;justify-content:space-between;gap:10px;padding:7px 2px;font-size:13.5px;font-weight:700;border-bottom:1.5px dashed var(--pink-soft)}
+  .rank-row:last-child{border-bottom:none}
+  .rank-row span:first-child{color:var(--ink-2);font-weight:800;white-space:nowrap}
+
+  footer{text-align:center;padding:22px 10px 6px;color:var(--ink-2);font-size:13px;font-weight:600}
+  footer .foot-main{color:var(--ink);font-weight:800}
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  }
+
+  /* extra effects */
+  .float-heart{position:fixed;bottom:-40px;font-size:22px;pointer-events:none;z-index:0;opacity:.55;animation:floatUp linear forwards}
+  @keyframes floatUp{to{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+  h1{animation:glowPulse 2.2s ease-in-out infinite}
+  @keyframes glowPulse{0%,100%{text-shadow:0 0 6px rgba(255,105,180,.35)}50%{text-shadow:0 0 18px rgba(255,105,180,.75)}}
+  .game-card{box-shadow:0 12px 40px rgba(255,105,180,.25)}
+  button{transition:transform .15s ease}
+  button:active{transform:scale(.94)}
+
+  #mysteryGrid button{transition:all .2s ease;box-shadow:0 0 0 rgba(150,100,255,0)}
+  #mysteryGrid button:not(:disabled):hover{transform:translateY(-3px) scale(1.04);box-shadow:0 8px 24px rgba(150,100,255,.55);border-color:#a78bfa}
+  @keyframes shakeX{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  .shake{animation:shakeX .3s ease 2}
+  @keyframes keyGlow{0%,100%{box-shadow:0 0 12px rgba(255,215,0,.6)}50%{box-shadow:0 0 34px rgba(255,215,0,1)}}
+  .key-found{animation:keyGlow 1s ease infinite;background:#3a2f00!important;border-color:#ffd700!important;color:#ffe98a!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="stickers" aria-hidden="true"><span>🩷</span><span>✨</span><span>🌸</span><span>🐾</span></div>
+    <div class="puppy-badge" aria-hidden="true">🐶</div>
+    <h1>邢博为 <span class="amp">&amp;</span> 宝宝</h1>
+    <div class="days-pill">在一起第 <b id="daysCount">—</b> 天</div>
+    <div class="since">SINCE 2026 · 04 · 03</div>
+  </header>
+
+  
+  <section id="homePage" style="text-align:center;padding:28px 18px 34px;border-radius:28px;background:linear-gradient(160deg,#1a1033 0%,#3b1d5e 55%,#7a2a6d 100%);color:#fff;box-shadow:0 24px 60px rgba(59,29,94,.45)">
+    <div style="font-size:15px;letter-spacing:6px;opacity:.75">LOVE ARCADE</div>
+    <h2 style="font-size:34px;margin:10px 0 4px;font-weight:900">哥哥的游戏厅</h2>
+    <p style="opacity:.8;margin:0 0 24px">宝宝专属 · 三款游戏随便挑</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+      <button type="button" onclick="showGame('gameLove')" style="padding:26px 10px;border:1px solid rgba(255,255,255,.25);border-radius:22px;background:rgba(255,255,255,.10);color:#fff;font-size:17px;font-weight:800;cursor:pointer;backdrop-filter:blur(6px)">🐶<br>接爱心<br><small style="font-weight:600;opacity:.75">手速挑战</small></button>
+      <button type="button" onclick="showGame('gameMystery')" style="padding:26px 10px;border:1px solid rgba(255,255,255,.25);border-radius:22px;background:rgba(255,255,255,.10);color:#fff;font-size:17px;font-weight:800;cursor:pointer;backdrop-filter:blur(6px)">🔦<br>深夜密室<br><small style="font-weight:600;opacity:.75">十关解谜</small></button>
+            <button type="button" onclick="showGame('gameSnake')" style="padding:26px 10px;border:1px solid rgba(255,255,255,.25);border-radius:22px;background:rgba(255,255,255,.10);color:#fff;font-size:17px;font-weight:800;cursor:pointer;backdrop-filter:blur(6px)">🐍<br>贪吃蛇<br><small style="font-weight:600;opacity:.75">吃爱心长大</small></button>
+    </div>
+    <p style="opacity:.55;margin:22px 0 0;font-size:13px">邢博为 &amp; 宝宝 · 2026.04.03</p>
+  </section>
+  <button type="button" id="backHome" onclick="showGame('homePage')" style="display:none;margin:0 auto 14px;padding:10px 22px;border-radius:999px;border:1px solid #ffb3cd;background:#fff;color:#ff5f9e;font-weight:800;cursor:pointer">← 回主页</button>
+<script>
+function showGame(id){
+  ['homePage','gameLove','gameMystery','gameSnake'].forEach(function(x){
+    document.getElementById(x).style.display=(x===id?'block':'none');
+  });
+  document.getElementById('backHome').style.display=(id==='homePage'?'none':'block');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+<section class="game-card" id="gameLove" aria-label="小狗接爱心游戏" style="display:none">
+    <div class="game-head">
+      <div>
+        <h2 class="game-title">🐶 小狗接爱心</h2>
+        <p class="game-desc">拖动邢博为去接爱心，30 秒看看能接多少。手快有奖，手慢……小狗会委屈。</p>
+      </div>
+      <div class="badge-live">30 秒挑战</div>
+    </div>
+
+    <div class="rules">
+      <span class="rule rule-pink">🩷 粉心 +1 分</span>
+      <span class="rule rule-gold">💛 金心 +5 分 · 限时闪现</span>
+      <span class="rule rule-bad">💩 / ☁️ 躲开！接了 -3 分</span>
+    </div>
+
+    <div class="hud">
+      <div class="hud-box"><div class="hud-label">得分</div><div class="hud-val pink" id="scoreVal">0</div></div>
+      <div class="hud-box"><div class="hud-label">剩余时间</div><div class="hud-val" id="timeVal">30s</div></div>
+      <div class="hud-box"><div class="hud-label">连击</div><div class="hud-val" id="comboVal">×0</div></div>
+    </div>
+    <div class="time-bar" aria-hidden="true"><i id="timeBar"></i></div>
+
+    <div class="stage" id="stage">
+      <span class="cloud-deco" style="top:14px;left:18px">☁️</span>
+      <span class="cloud-deco" style="top:36px;right:22px">☁️</span>
+      <div class="combo-toast" id="comboToast">连击！小狗撒花啦 🌸</div>
+
+      <div class="puppy" id="puppy">
+        <span class="puppy-name">邢博为</span>
+        <div class="puppy-inner">🐶</div>
+      </div>
+      <div class="ground">· 小 · 狗 · 散 · 步 · 区 ·</div>
+
+      <!-- start overlay -->
+      <div class="overlay" id="startOverlay">
+        <div class="overlay-emoji">🐶💗</div>
+        <h3>准备好了吗，宝宝？</h3>
+        <p>左右拖动小狗接爱心。金心要抢，臭臭要躲，连着接会有撒花庆祝哦。</p>
+        <button class="btn btn-primary" id="startBtn" type="button">开始接爱心 →</button>
+      </div>
+
+      <!-- result overlay -->
+      <div class="overlay hidden" id="resultOverlay">
+        <div class="overlay-emoji" id="resultEmoji">🐶</div>
+        <div class="result-score"><span id="finalScore">0</span><small style="font-size:20px"> 分</small></div>
+        <div class="result-rank" id="finalRank">小趴菜小狗</div>
+        <p class="result-line" id="finalLine"></p>
+        <p class="result-meta" id="finalMeta"></p>
+        <button class="btn btn-primary" id="againBtn" type="button">再来一局 ↻</button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-ghost" id="restartBtn" type="button">↻ 重新开始</button>
+      <button class="btn btn-primary" id="mainActionBtn" type="button">开始游戏</button>
+    </div>
+    <p class="hint">玩法：<b>按住拖动</b>移动小狗，也可以<b>直接点爱心</b>把它抓住。后半局会越来越快，别眨眼。</p>
+
+    <div class="ranks">
+      <h4>🏆 小狗段位表 · 看看你能把邢博为练成啥</h4>
+      <div class="rank-row"><span>0 – 14 分</span><span>小趴菜小狗 🐾</span></div>
+      <div class="rank-row"><span>15 – 29 分</span><span>努力摇尾巴小狗</span></div>
+      <div class="rank-row"><span>30 – 44 分</span><span>爱心小猎手</span></div>
+      <div class="rank-row"><span>45 – 59 分</span><span>黏人精本精</span></div>
+      <div class="rank-row"><span>60 分 +</span><span>护主大狗狗 👑</span></div>
+    </div>
+  </section>
+  <section class="game-card" id="gameMystery" style="margin-top:18px;background:#14101f;color:#e8e3ff;display:none">
+    <h2 class="game-title">🔦 深夜密室 · 十关逃脱</h2>
+    <p id="roomStory" style="color:#cfc6f5;line-height:1.7;min-height:72px"></p>
+    <div id="roomGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0"></div>
+    <div id="codeBox" style="display:none;text-align:center;margin:12px 0">
+      <input id="codeInput" inputmode="numeric" maxlength="4" placeholder="输入4位密码" style="padding:12px;border-radius:12px;border:1px solid #4a3a7a;background:#201836;color:#fff;font-size:18px;text-align:center;width:170px;letter-spacing:6px">
+      <button class="btn btn-primary" id="codeBtn" type="button" style="margin-left:8px">开锁</button>
+    </div>
+    <p id="roomMsg" style="min-height:48px;font-weight:700;line-height:1.6"></p>
+    <button class="btn btn-primary" id="roomRestart" type="button">重新开始</button>
+  </section>
+<script>
+(function(){
+  var rooms=[
+    {title:'第一章 · 宿舍',story:'宝宝，凌晨两点你醒来，宿舍门被反锁，手机没信号。桌上有哥哥留的纸条：「密码藏在我们开始的那天。」',spots:[['🛏️','枕头下'],['🗄️','抽屉'],['📚','书架'],['🪟','窗台'],['🧥','外套'],['🖼️','相框'],['🎒','书包'],['🕰️','时钟'],['🧸','玩偶']],clues:{0:'纸条：「年份不用记，记日子。」',5:'相框背面刻着：2026 · 04 · 03。',2:'书里夹着哥哥的字：「四位密码，月在前，日 在后。」'},code:'0403',win:'咔哒，宿舍门开了。走廊一片漆黑，只有尽头教室亮着一盏灯……'},
+    {title:'第二章 · 教室',story:'你走进亮灯的教室，黑板上写着：「哥哥的段位，加上你们开黑的时段。」讲台抽屉上了锁。',spots:[['🖥️','讲台'],['🪑','课桌'],['📖','课本'],['🗑️','垃圾桶'],['🪟','窗边'],['📋','黑板角'],['🎒','书包'],['🧹','扫帚后'],['🔌','插座旁']],clues:{5:'黑板角落小字：「神话段位，瓦里排第几高？从黑铁数起。」',1:'课桌上刻着：21:30–23:30，每晚开黑的时间。',2:'课本扉页：「段位数字在前，开黑开始的小时在后，凑四位。」'},code:'0821',win:'抽屉弹开，里面是把钥匙和一张地图：图书馆。身后传来脚步声——'},
+    {title:'第三章 · 图书馆',story:'图书馆大门需要密码。门上贴着：「哥哥在广东，你在河南。两个省的简称笔画？不，密码是哥哥的身高，减去你们在一起的月份。」',spots:[['📚','书架A'],['📖','阅览桌'],['🗂️','目录柜'],['🪟','落地窗'],['🧥','衣帽架'],['🖼️','壁画'],['🎒','存包柜'],['🕰️','挂钟'],['🪴','绿植后']],clues:{0:'书架上哥哥的身高贴纸：181cm。',6:'存包柜里一张纸：「你们在一起是 4 月，哥哥记得比自己生日还清。」',1:'阅览桌刻字：「181 减去月份，前面补个 0 凑四位。」'},code:'0177',alt:'177',win:'门开了，书架深处有微光，像有人刚离开。地上掉着一张健身房门卡——'},
+    {title:'第四章 · 健身房',story:'健身房铁门紧锁，密码提示：「哥哥一周练几天？加上他每次练多久的分钟数。」',spots:[['🏋️','器械区'],['🪞','镜子前'],['🧺','毛巾架'],['🚿','淋浴间'],['🗄️','储物柜'],['📋','计划表'],['🧴','水杯旁'],['🪑','长凳'],['🎧','耳机盒']],clues:{5:'计划表写着：一周六练，雷打不动。',1:'镜子上哥哥的字：「每次 90 分钟，呼吸定节奏。」',4:'储物柜贴纸：「练的天数在前，分钟在后，中间加个 0。」'},code:'6090',win:'铁门打开，里面没人，只有哥哥的毛巾还带着温度。窗外，食堂的灯亮了——'},
+    {title:'第五章 · 食堂',story:'食堂卷帘门半开，里面传来香味。密码锁上写：「哥哥每天要吃几克蛋白？取中间数，再加上香蕉的根数。」',spots:[['🍜','窗口'],['🪑','餐桌'],['🧊','冰箱'],['🍌','水果摊'],['🥚','鸡蛋筐'],['📋','菜单'],['🧂','调料台'],['🗑️','回收处'],['🪟','窗边座']],clues:{5:'菜单背面哥哥的字：「蛋白每天 100 到 120 克。」',3:'水果摊牌子：「香蕉每天 2 根。」',1:'餐桌刻字：「中间数是 110，再加香蕉根数。」'},code:'0112',alt:'112',win:'卷帘门升起，桌上放着一碗热粥，字条：「宝宝先吃，哥哥在操场等你。」'},
+    {title:'第六章 · 操场',story:'操场大门锁着，提示：「哥哥跑道一圈多少米？减去你们异地相隔省份的数量。」',spots:[['🏃','跑道'],['⚽','球门'],['🪑','看台'],['🌳','大树下'],['💡','路灯'],['📦','器材箱'],['🧢','帽子'],['🪜','单杠'],['🚰','水龙头']],clues:{0:'跑道边牌子：标准 400 米。',3:'大树下纸条：「广东到河南，隔着几个省，哥哥数过很多次。」',4:'路灯杆刻字：「400 减去 2，前面补 0。」'},code:'0398',alt:'398',win:'大门打开，跑道尽头站着个人影，你跑过去，人影散了，只剩一张电影票——'},
+    {title:'第七章 · 电影院',story:'影院放映厅需要密码。海报上写：「你们一起看的第一部电影，哥哥记得场次时间。」',spots:[['🎬','海报墙'],['🍿','爆米花机'],['🪑','座椅'],['🎟️','检票口'],['🖥️','售票屏'],['🧥','外套'],['📱','手机'],['🕰️','挂钟'],['🚪','放映室']],clues:{0:'海报角落：场次 19:30。',2:'座椅扶手刻着：「时间去掉冒号就是密码。」',6:'手机屏幕亮着哥哥的消息：「宝宝，别怕，我在天台。」'},code:'1930',win:'放映厅门开，银幕上是你们的照片，一张张闪过。最后一张指向天台——'},
+    {title:'第八章 · 楼梯间',story:'楼梯间防火门锁着，提示：「从一楼到天台，哥哥数过台阶。层数乘以每层的台阶数。」',spots:[['🪜','扶手'],['💡','声控灯'],['📦','纸箱'],['🧹','拖把'],['🪟','小窗'],['📋','通知栏'],['🔥','消防栓'],['🧱','墙角'],['🚪','防火门']],clues:{5:'通知栏贴纸：本楼共 6 层。',0:'扶手上哥哥刻字：「每层 18 级台阶。」',4:'小窗玻璃上哈气写着：「6 乘以 18，前面补 0。」'},code:'0108',alt:'108',win:'防火门打开，风灌进来，带着奶茶的香味。还剩最后两道门——'},
+    {title:'第九章 · 天台门',story:'天台门上贴着：「宝宝，密码是哥哥想你的次数。每天两次，乘以在一起的月份，再写两遍。」',spots:[['🌙','月亮下'],['🪴','花盆'],['📦','纸箱'],['🔭','望远镜'],['🧺','篮子'],['🪑','长椅'],['💡','灯串'],['🎸','吉他盒'],['🧣','围巾里']],clues:{0:'月光下刻着：哥哥每天想你 2 次。',6:'灯串小牌：在一起的月份是 4 月。',3:'望远镜里看到字：「2 乘 4 等于 8，写两遍，中间补 0。」'},code:'0808',win:'门开了！天台上灯串亮着，可哥哥不在。只有最后一道小门，门上写着「真心话」——'},
+    {title:'第十章 · 真心话',story:'最后一道门，提示只有一句：「宝宝，密码是我们在一起的天数，哥哥每天都在数。今天是第几天？从 2026 年 4 月 3 日算起，到 2026 年 12 月 17 日。」',spots:[['💌','信封'],['🌹','玫瑰'],['🕯️','蜡烛'],['🎁','礼盒'],['📸','照片墙'],['🧸','玩偶'],['💍','小盒子'],['🍰','蛋糕'],['✨','星星灯']],clues:{0:'信里写着：「4 月还剩 27 天，5 月 31，6 月 30。」',4:'照片墙背面：「7 月 31，8 月 31，9 月 30。」',6:'小盒子底下：「10 月 31，11 月 30，12 月到 17 号。加起来，宝宝。」'},code:'0258',alt:'258',win:'门开了。天台上，邢博为举着奶茶和花站在灯串下：「宝宝，十关都闯过来了。哥哥从广东赶来了，以后每一关，我都陪你。」💗'}
+  ];
+  var room=0,found={};
+  var story=document.getElementById('roomStory'),grid=document.getElementById('roomGrid'),
+      msg=document.getElementById('roomMsg'),codeBox=document.getElementById('codeBox'),
+      codeInput=document.getElementById('codeInput');
+  function render(){
+    var R=rooms[room];found={};
+    story.innerHTML='<b>'+R.title+'</b><br>'+R.story;
+    msg.textContent='翻找线索，凑齐密码后输入开锁。';
+    codeBox.style.display='none';codeInput.value='';grid.innerHTML='';
+    R.spots.forEach(function(sp,i){
+      var b=document.createElement('button');
+      b.type='button';b.textContent=sp[0]+' '+sp[1];
+      b.style.cssText='padding:16px 4px;border-radius:14px;border:1px solid #3a2f5e;background:#201836;color:#e8e3ff;font-size:15px;cursor:pointer;transition:all .2s';
+      b.onclick=function(){
+        if(b.disabled)return;b.disabled=true;b.style.opacity=.5;
+        if(R.clues[i]){found[i]=1;msg.textContent='🔎 '+R.clues[i];
+          if(Object.keys(found).length>=Object.keys(R.clues).length){codeBox.style.display='block';msg.textContent+=' 线索齐了，输入密码开锁。';}
+        }else{msg.textContent='这里什么都没有，只有灰尘。脚步声好像近了一点……';
+          grid.classList.remove('shake');void grid.offsetWidth;grid.classList.add('shake');}
+      };
+      grid.appendChild(b);
+    });
+  }
+  document.getElementById('codeBtn').onclick=function(){
+    var R=rooms[room],v=codeInput.value.trim();
+    if(v===R.code||v===R.alt){
+      msg.textContent=R.win;codeBox.style.display='none';
+      if(room<rooms.length-1){room++;setTimeout(render,2600);}
+      else{grid.innerHTML='<div style="grid-column:1/-1;text-align:center;font-size:44px">🎉💗🔑</div>';}
+    }else{msg.textContent='密码不对，锁发出刺耳的蜂鸣。想想线索，宝宝。';
+      codeInput.classList.remove('shake');void codeInput.offsetWidth;codeInput.classList.add('shake');}
+  };
+  document.getElementById('roomRestart').onclick=function(){room=0;render();};
+  render();
+})();
+</script>
+<script>
+(function(){
+  var spots=[['🛏️','床底'],['🗄️','抽屉'],['📚','书架'],['🪟','窗台'],['🧥','外套口袋'],['🖼️','画框后面'],['🛋️','沙发缝'],['🚪','门垫下'],['🕰️','时钟里'],['🧸','玩偶肚子'],['🎒','书包夹层'],['🪴','花盆底']];
+  var keyAt,tries,over;
+  var grid=document.getElementById('mysteryGrid'),msg=document.getElementById('mysteryMsg');
+  function hint(i){
+    var kr=Math.floor(keyAt/4),kc=keyAt%4,r=Math.floor(i/4),c=i%4;var d=Math.abs(kr-r)+Math.abs(kc-c);
+    if(r===kr&&c!==kc)return '哥哥的纸条：钥匙和你翻的在同一排，'+(kc>c?'往右找。':'往左找。');
+    if(c===kc&&r!==kr)return '哥哥的纸条：钥匙和你翻的在同一列，'+(kr>r?'往下找。':'往上找。');
+    return '哥哥的纸条：离钥匙还有 '+d+' 步远，自己算方向。';
+  }
+  function start(){
+    keyAt=Math.floor(Math.random()*12);tries=7;over=false;grid.innerHTML='';
+    msg.textContent='宝宝，用线索推理：翻错哥哥会告诉你方向。你有 7 次机会。';
+    spots.forEach(function(sp,i){
+      var b=document.createElement('button');
+      b.type='button';b.textContent=sp[0]+' '+sp[1];
+      b.style.cssText='padding:16px 4px;border-radius:14px;border:1px solid #3a2f5e;background:#201836;color:#e8e3ff;font-size:15px;cursor:pointer';
+      b.onclick=function(){
+        if(over||b.disabled)return;
+        b.disabled=true;b.style.opacity=.45;
+        if(i===keyAt){over=true;b.textContent='🔑 找到钥匙！';b.style.opacity=1;b.className='key-found';
+          msg.textContent='咔哒——门开了。走廊尽头站着邢博为，举着奶茶说：宝宝，哥哥从广东赶来了，吓到了吧？';return;}
+        tries--;
+        if(tries<=0){over=true;msg.textContent='脚步声停在门外……灯灭了。钥匙在「'+spots[keyAt][1]+'」。再来一局吧。';return;}
+        msg.textContent=hint(i)+'（还剩 '+tries+' 次）';grid.classList.remove('shake');void grid.offsetWidth;grid.classList.add('shake');
+      };
+      grid.appendChild(b);
+    });
+  }
+  document.getElementById('mysteryRestart').onclick=start;
+  start();
+})();
+</script>
+</div>
+
+<script>
+(function(){
+  // --- days counter ---
+  var start = new Date(2026, 3, 3); // 2026-04-03 local
+  var now = new Date();
+  var startDay = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var diffDays = Math.floor((today - startDay) / 86400000) + 1;
+  if (diffDays < 1) diffDays = 1;
+  document.getElementById('daysCount').textContent = diffDays;
+
+  // --- elements ---
+  var stage = document.getElementById('stage');
+  var puppy = document.getElementById('puppy');
+  var scoreVal = document.getElementById('scoreVal');
+  var timeVal = document.getElementById('timeVal');
+  var comboVal = document.getElementById('comboVal');
+  var timeBar = document.getElementById('timeBar');
+  var startOverlay = document.getElementById('startOverlay');
+  var resultOverlay = document.getElementById('resultOverlay');
+  var comboToast = document.getElementById('comboToast');
+  var startBtn = document.getElementById('startBtn');
+  var againBtn = document.getElementById('againBtn');
+  var restartBtn = document.getElementById('restartBtn');
+  var mainActionBtn = document.getElementById('mainActionBtn');
+
+  var GAME_LEN = 30;
+  var playing = false;
+  var score = 0, combo = 0, maxCombo = 0, goldCaught = 0, badCaught = 0, totalCaught = 0;
+  var timeLeft = GAME_LEN;
+  var puppyX = 0.5; // 0..1 relative
+  var fallings = [];
+  var spawnTimer = null, tickTimer = null, rafId = null, lastTime = 0, elapsed = 0;
+
+  function stageW(){ return stage.clientWidth; }
+  function setPuppy(){
+    var w = stageW();
+    var x = Math.max(42, Math.min(w - 42, puppyX * w));
+    puppy.style.left = x + 'px';
+  }
+  function resetHUD(){
+    scoreVal.textContent = score;
+    comboVal.textContent = '×' + combo;
+    timeVal.textContent = Math.ceil(timeLeft) + 's';
+    timeBar.style.width = (timeLeft / GAME_LEN * 100) + '%';
+  }
+
+  function moveHandler(clientX){
+    var rect = stage.getBoundingClientRect();
+    puppyX = (clientX - rect.left) / rect.width;
+    puppyX = Math.max(0.08, Math.min(0.92, puppyX));
+    setPuppy();
+  }
+  stage.addEventListener('pointermove', function(e){ if(playing) moveHandler(e.clientX); });
+  stage.addEventListener('pointerdown', function(e){ if(playing) moveHandler(e.clientX); });
+  stage.addEventListener('touchmove', function(e){ if(playing && e.touches[0]) moveHandler(e.touches[0].clientX); }, {passive:true});
+  window.addEventListener('resize', setPuppy);
+  setPuppy();
+
+  function spawnOne(){
+    if(!playing) return;
+    var progress = 1 - (timeLeft / GAME_LEN); // 0 -> 1
+    var r = Math.random();
+    var type, emoji, points;
+    // gold rarer, bad ~18%
+    if (r < 0.10) { type='gold'; emoji='💛'; points=5; }
+    else if (r < 0.28) {
+      type='bad';
+      emoji = Math.random() < 0.5 ? '💩' : '🌧️';
+      points=-3;
+    } else {
+      type='heart';
+      var hearts=['🩷','❤️','💗','💖'];
+      emoji = hearts[Math.floor(Math.random()*hearts.length)];
+      points=1;
+    }
+    var el = document.createElement('div');
+    el.className = 'falling' + (type==='gold' ? ' gold' : type==='bad' ? ' bad' : '');
+    el.textContent = emoji;
+    var x = 8 + Math.random() * (stageW() - 60);
+    el.style.left = x + 'px';
+    el.style.top = '-44px';
+    stage.appendChild(el);
+
+    var speed = 140 + progress*progress * 320 + Math.random()*50; // px per sec, ramps up
+    if(type==='gold') speed *= 1.5; // gold is faster / fleeting
+    var item = {el:el, x:x, y:-44, speed:speed, type:type, points:points, emoji:emoji, done:false};
+    fallings.push(item);
+
+    el.addEventListener('pointerdown', function(ev){
+      ev.stopPropagation();
+      if(!playing || item.done) return;
+      collect(item, true);
+    });
+  }
+
+  function showPop(x, y, text, color){
+    var s = document.createElement('div');
+    s.className='score-pop'; s.textContent=text; s.style.left=x+'px'; s.style.top=y+'px'; s.style.color=color;
+    stage.appendChild(s);
+    setTimeout(function(){ s.remove(); }, 720);
+  }
+  function flowerBurst(){
+    var rectP = puppy.getBoundingClientRect();
+    var rectS = stage.getBoundingClientRect();
+    var cx = rectP.left - rectS.left + 38, cy = rectP.top - rectS.top;
+    var flowers=['🌸','✨','🩷','⭐'];
+    for(var i=0;i<10;i++){
+      var b=document.createElement('div');
+      b.className='burst'; b.textContent=flowers[Math.floor(Math.random()*flowers.length)];
+      b.style.left=cx+'px'; b.style.top=cy+'px';
+      b.style.setProperty('--dx', ((Math.random()*140)-70)+'px');
+      b.style.setProperty('--dy', (-(30+Math.random()*70))+'px');
+      stage.appendChild(b);
+      (function(node){ setTimeout(function(){ node.remove(); }, 750); })(b);
+    }
+    puppy.classList.remove('happy'); void puppy.offsetWidth; puppy.classList.add('happy');
+    comboToast.textContent = '连击 ×' + combo + '！小狗撒花啦 🌸';
+    comboToast.classList.remove('show'); void comboToast.offsetWidth; comboToast.classList.add('show');
+  }
+
+  function collect(item, byTap){
+    item.done = true;
+    item.el.remove();
+    var px = item.x, py = Math.max(10, item.y);
+    if(item.type==='bad'){
+      score = Math.max(0, score + item.points);
+      combo = 0; badCaught++;
+      showPop(px, py, '-3', '#6B7A90');
+      stage.classList.remove('shake'); void stage.offsetWidth; stage.classList.add('shake');
+    } else {
+      score += item.points;
+      combo++; totalCaught++;
+      if(item.type==='gold'){ goldCaught++; showPop(px, py, '+5', '#D99A00'); }
+      else showPop(px, py, '+1', '#FF5C8A');
+      if(combo > maxCombo) maxCombo = combo;
+      if(combo>0 && combo % 8 === 0) flowerBurst();
+      else if(byTap){ puppy.classList.remove('happy'); void puppy.offsetWidth; puppy.classList.add('happy'); }
+    }
+    resetHUD();
+  }
+
+  function loop(ts){
+    if(!playing) return;
+    if(!lastTime) lastTime = ts;
+    var dt = Math.min(0.05, (ts - lastTime)/1000); lastTime = ts;
+    var puppyRectX = puppyX * stageW();
+    for(var i=fallings.length-1;i>=0;i--){
+      var it = fallings[i];
+      if(it.done) { fallings.splice(i,1); continue; }
+      it.y += it.speed * dt;
+      it.el.style.top = it.y + 'px';
+      // collision with puppy: puppy top area
+      var stageH = stage.clientHeight;
+      var puppyTop = stageH - 44 - 84; // ground 44 + puppy height
+      if(it.y + 36 >= puppyTop + 10 && it.y < stageH - 30){
+        if(Math.abs((it.x+22) - puppyRectX) < 58){
+          collect(it, false);
+          fallings.splice(i,1);
+          continue;
+        }
+      }
+      if(it.y > stageH + 10){
+        // missed
+        if(it.type!=='bad'){ combo = 0; resetHUD(); }
+        it.el.remove(); fallings.splice(i,1);
+      }
+    }
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function scheduleSpawn(){
+    if(!playing) return;
+    spawnOne();
+    var progress = 1 - (timeLeft / GAME_LEN);
+    var interval = 820 - progress*progress * 480 + Math.random()*140;
+    spawnTimer = setTimeout(scheduleSpawn, Math.max(300, interval));
+  }
+
+  function getRank(s){
+    if(s>=60) return {title:'护主大狗狗 👑', emoji:'👑🐶'};
+    if(s>=45) return {title:'黏人精本精', emoji:'🥰🐶'};
+    if(s>=30) return {title:'爱心小猎手', emoji:'😎🐶'};
+    if(s>=15) return {title:'努力摇尾巴小狗', emoji:'🐶💦'};
+    return {title:'小趴菜小狗 🐾', emoji:'🥺🐶'};
+  }
+  function getLine(s){
+    var pools;
+    if(s>=60) pools=['离谱！这手速，邢博为看了都想给你摇尾巴摇到飞起。','金心都快被你薅秃了，小狗当场认你当大王。','这哪是接爱心，这是爱心排队往你怀里跳。'];
+    else if(s>=45) pools=['很能打！小狗已经黏上来了，甩都甩不掉那种。','就差一点封神，邢博为尾巴都摇出残影了。','这成绩发给邢博为，他能骄傲一整天。'];
+    else if(s>=30) pools=['不错不错，小狗吃饱了，还想再黏你一会儿。','稳稳的幸福，爱心接得比邢博为回消息还快（开玩笑的）。','这个分数，今晚加鸡腿——给小狗，也给你。'];
+    else if(s>=15) pools=['有点东西！就是金心跑太快，下次盯紧它。','小狗表示：不怪你，怪爱心长腿了。','热身完毕，下一局肯定比这局猛。'];
+    else pools=['没事，小狗不挑，趴菜也是自家小狗。','爱心：我们尽力往下掉了，你也尽力了。','别灰心，邢博为接爱心还不如你呢（真的）。','主打一个参与感，小狗已经很开心了。'];
+    return pools[Math.floor(Math.random()*pools.length)];
+  }
+
+  function endGame(){
+    playing = false;
+    clearTimeout(spawnTimer); clearInterval(tickTimer);
+    if(rafId) cancelAnimationFrame(rafId);
+    fallings.forEach(function(it){ it.el.remove(); }); fallings=[];
+    var rank = getRank(score);
+    document.getElementById('finalScore').textContent = score;
+    document.getElementById('finalRank').textContent = rank.title;
+    document.getElementById('resultEmoji').textContent = rank.emoji;
+    document.getElementById('finalLine').textContent = getLine(score);
+    document.getElementById('finalMeta').textContent = '最高连击 ×' + maxCombo + ' · 接到 ' + totalCaught + ' 颗心' + (goldCaught? ' · 金心 ×'+goldCaught : '') + (badCaught? ' · 踩雷 ×'+badCaught+'（嘘）' : '');
+    resultOverlay.classList.remove('hidden');
+    mainActionBtn.textContent = '再来一局';
+  }
+
+  function startGame(){
+    // cleanup
+    fallings.forEach(function(it){ it.el.remove(); }); fallings=[];
+    score=0; combo=0; maxCombo=0; goldCaught=0; badCaught=0; totalCaught=0;
+    timeLeft=GAME_LEN; elapsed=0; lastTime=0; playing=true;
+    startOverlay.classList.add('hidden'); resultOverlay.classList.add('hidden');
+    mainActionBtn.textContent='游戏中…';
+    resetHUD(); setPuppy();
+    clearTimeout(spawnTimer); clearInterval(tickTimer);
+    scheduleSpawn();
+    tickTimer = setInterval(function(){
+      timeLeft -= 0.25;
+      if(timeLeft<=0){ timeLeft=0; resetHUD(); endGame(); return; }
+      resetHUD();
+    }, 250);
+    rafId = requestAnimationFrame(loop);
+  }
+
+  startBtn.addEventListener('click', startGame);
+  againBtn.addEventListener('click', startGame);
+  restartBtn.addEventListener('click', startGame);
+  mainActionBtn.addEventListener('click', function(){ if(!playing) startGame(); });
+
+  resetHUD();
+})();
+</script>
+
+<script>
+(function(){
+  var hearts=['💗','💖','✨','🌸','💕'];
+  function spawn(){
+    var el=document.createElement('div');
+    el.className='float-heart';
+    el.textContent=hearts[Math.floor(Math.random()*hearts.length)];
+    el.style.left=(Math.random()*96)+'vw';
+    el.style.fontSize=(16+Math.random()*20)+'px';
+    el.style.animationDuration=(6+Math.random()*6)+'s';
+    document.body.appendChild(el);
+    setTimeout(function(){el.remove()},13000);
+  }
+  setInterval(spawn,700); spawn();
+  document.addEventListener('click',function(e){
+    for(var i=0;i<6;i++){
+      var s=document.createElement('div');
+      s.className='float-heart'; s.textContent='✨';
+      s.style.left=e.clientX+'px'; s.style.bottom='auto'; s.style.top=e.clientY+'px';
+      s.style.fontSize=(12+Math.random()*14)+'px';
+      s.style.animationDuration=(1.2+Math.random())+'s';
+      document.body.appendChild(s);
+      (function(n){setTimeout(function(){n.remove()},2400)})(s);
+    }
+  });
+})();
+</script>
+
+  
+  <button type="button" id="rotateBtn" style="position:fixed;right:14px;bottom:14px;z-index:99;padding:12px 18px;border-radius:999px;border:none;background:#2ea86a;color:#fff;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35)">🔄 横屏</button>
+  <div id="rotateHint" style="display:none;text-align:center;padding:14px;font-weight:800;color:#ffd34d">📱 把手机横过来玩，体验更好</div>
+  <section class="game-card" id="gameSnake" style="display:none;position:relative;text-align:center;background:#0f1f16;color:#dff5e6">
+    <h2 class="game-title">🐍 贪吃蛇</h2>
+    <p style="opacity:.8">滑动屏幕或点方向键，吃爱心长大</p>
+    <p id="snakeScore" style="font-weight:800;min-height:24px;margin:8px 0">得分 0</p>
+    <div id="snakeTutorial" style="background:linear-gradient(160deg,#123a22,#081c10);border-radius:20px;padding:28px 22px;color:#dff5e6;text-align:left;line-height:1.9">
+      <h3 style="text-align:center;font-size:24px;margin:0 0 14px">🐍 游戏说明</h3>
+      <p>🕹️ 拖动摇杆，蛇会跟着方向走曲线</p>
+      <p>💗 吃爱心 +10 分，🍬 糖果 +5 分，吃了长大</p>
+      <p>⚔️ 你的身体碰到人机蛇的头，击杀它 +20 分，它会变成小点，吃掉长大</p>
+      <p>💥 你的头碰到人机蛇身体，出局</p>
+      <p>🧱 撞墙不死，从另一边穿出来</p>
+      <p>⏱️ 一局 60 秒，人机 10 秒后进场，越到后面越快越厉害，55 秒几乎无解</p>
+      <p>🎨 底下可以换皮肤，还有 xbw 专属皮肤</p>
+      <button class="btn btn-primary" id="tutorialStart" type="button" style="display:block;margin:18px auto 4px;font-size:18px;padding:14px 44px">开始游戏</button>
+    </div>
+    <div style="position:relative"><canvas id="snakeCanvas" width="1000" height="600" style="background:#16281c;border-radius:0;width:100vw;height:auto;aspect-ratio:1000/600;max-width:none;margin-left:calc(50% - 50vw);touch-action:none;display:block"></canvas></div>
+    <div id="joystick" style="width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.35);opacity:.55;margin:14px 10px 14px auto;position:relative;touch-action:none">
+      <div id="joyKnob" style="width:56px;height:56px;border-radius:50%;background:#2ea86a;position:absolute;left:37px;top:37px;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none"></div>
+
+        
+            </div>
+<script>
+(function(){
+  var fb=document.getElementById('faceSkin');if(fb)fb.onclick=function(){if(window.snakeUseFace)window.snakeUseFace();};document.querySelectorAll('[data-skin]').forEach(function(b){b.onclick=function(){if(window.snakeSetSkin)window.snakeSetSkin(b.dataset.skin);};});var joy=document.getElementById('joystick'),knob=document.getElementById('joyKnob'),active=false;
+  function move(e){
+    var r=joy.getBoundingClientRect(),cx=r.left+65,cy=r.top+65;
+    var t=e,dx=t.clientX-cx,dy=t.clientY-cy;
+    var d=Math.min(40,Math.hypot(dx,dy)),a=Math.atan2(dy,dx);
+    knob.style.left=(37+Math.cos(a)*d)+'px';knob.style.top=(37+Math.sin(a)*d)+'px';
+if(Math.hypot(dx,dy)>8&&window.snakeSetAngle){var a=Math.atan2(dy,dx);if(window.snakeRotated)a-=Math.PI/2;window.snakeSetAngle(a);}
+  }
+  joy.addEventListener('pointerdown',function(e){active=true;joy.setPointerCapture(e.pointerId);move(e);e.preventDefault();});
+  joy.addEventListener('pointermove',function(e){if(active)move(e);e.preventDefault();});
+  joy.addEventListener('pointerup',function(){active=false;knob.style.left='37px';knob.style.top='37px';});
+  joy.addEventListener('pointercancel',function(){active=false;knob.style.left='37px';knob.style.top='37px';});
+})();
+</script>
+    <button class="btn btn-primary" id="snakeStart" type="button">开始游戏</button>
+    <div style="margin:16px auto 4px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:760px">
+      <div style="width:100%;text-align:center;opacity:.8;font-weight:800">皮肤</div>
+      <button type="button" data-skin="corn" style="padding:8px 14px;border-radius:999px;border:none;background:#e85d1f;color:#fff;cursor:pointer">玉米蛇</button>
+      <button type="button" data-skin="kingcobra" style="padding:8px 14px;border-radius:999px;border:none;background:#4a4238;color:#fff;cursor:pointer">眼镜王蛇</button>
+      <button type="button" data-skin="krait" style="padding:8px 14px;border-radius:999px;border:none;background:repeating-linear-gradient(45deg,#1a1a1a 0 8px,#f5f5f5 8px 16px);color:#e83a30;cursor:pointer">银环蛇</button>
+      <button type="button" data-skin="bamboo" style="padding:8px 14px;border-radius:999px;border:none;background:#1faa59;color:#fff;cursor:pointer">竹叶青</button>
+      <button type="button" data-skin="mamba" style="padding:8px 14px;border-radius:999px;border:none;background:#3d3d33;color:#fff;cursor:pointer">黑曼巴</button>
+      <button type="button" data-skin="python" style="padding:8px 14px;border-radius:999px;border:none;background:#e8c84a;color:#5c4a00;cursor:pointer">黄金蟒</button>
+      <button type="button" data-skin="coral" style="padding:8px 14px;border-radius:999px;border:none;background:repeating-linear-gradient(45deg,#e83a30 0 7px,#222 7px 14px,#f7c948 14px 21px);color:#fff;cursor:pointer">珊瑚蛇</button>
+      <button type="button" data-skin="whitesnake" style="padding:8px 14px;border-radius:999px;border:none;background:#f2f2f2;color:#888;cursor:pointer">白蛇</button>
+      <button type="button" data-skin="greensnake" style="padding:8px 14px;border-radius:999px;border:none;background:#57a639;color:#fff;cursor:pointer">翠青蛇</button>
+      <button type="button" data-skin="milktea" style="padding:8px 14px;border-radius:999px;border:none;background:#c68b4e;color:#fff;cursor:pointer">🧋奶茶蛇</button>
+      <button type="button" data-skin="watermelon" style="padding:8px 14px;border-radius:999px;border:none;background:linear-gradient(135deg,#2ea86a,#ff5f7a);color:#fff;cursor:pointer">🍉西瓜蛇</button>
+      <button type="button" data-skin="sushi" style="padding:8px 14px;border-radius:999px;border:none;background:#ff8c69;color:#fff;cursor:pointer">🍣寿司蛇</button>
+      <button type="button" data-skin="candy" style="padding:8px 14px;border-radius:999px;border:none;background:linear-gradient(90deg,#ff5f9e,#ffd34d,#3a86ff);color:#fff;cursor:pointer">🍬彩虹糖</button>
+      <button type="button" data-skin="cat" style="padding:8px 14px;border-radius:999px;border:none;background:#f5a623;color:#fff;cursor:pointer">🐱橘猫蛇</button>
+      <button type="button" id="faceSkin" style="padding:8px 14px;border-radius:999px;border:none;background:#ffd34d;color:#5c4a00;cursor:pointer">😎xbw</button>
+      <button type="button" data-skin="nailong" style="padding:8px 14px;border-radius:999px;border:none;background:#ffd34d;color:#7a5200;cursor:pointer">🐲奶龙</button>
+      <button type="button" data-skin="xiongda" style="padding:8px 14px;border-radius:999px;border:none;background:#8a5a2b;color:#fff;cursor:pointer">🐻熊大</button>
+      <button type="button" data-skin="sponge" style="padding:8px 14px;border-radius:999px;border:none;background:#ffe135;color:#7a6200;cursor:pointer">🧽海绵宝宝</button>
+      <button type="button" data-skin="patrick" style="padding:8px 14px;border-radius:999px;border:none;background:#ff9ecb;color:#fff;cursor:pointer">⭐派大星</button>
+      <button type="button" data-skin="ultraman" style="padding:8px 14px;border-radius:999px;border:none;background:linear-gradient(135deg,#e83a30,#c0c8d0);color:#fff;cursor:pointer">🦸奥特曼</button>
+      <button type="button" data-skin="pikachu" style="padding:8px 14px;border-radius:999px;border:none;background:#ffd91a;color:#7a6200;cursor:pointer">⚡皮卡丘</button>
+      <button type="button" data-skin="panda2" style="padding:8px 14px;border-radius:999px;border:none;background:linear-gradient(135deg,#222 50%,#fff 50%);color:#ff5f9e;cursor:pointer">🐼熊猫蛇</button>
+    </div>
+
+  </section>
+<script>
+(function(){
+  var cv=document.getElementById('snakeCanvas'),ctx=cv.getContext('2d');
+  var W=1000,H=600,pts=[],angle=0,targetAngle=0,food,candies=[],pellets=[],score=0,raf,running=false,endAt=0,botSpeed=1.8;
+  var SKINS={corn:['#e85d1f','#f59b23','#d63c14','#ffe3b3'],kingcobra:['#4a4238','#6b5f4c','#33291d','#cbbfa3'],krait:['#1a1a1a','#f5f5f5','#1a1a1a','#ffffff'],bamboo:['#1faa59','#35d07a','#0e7a3c','#d9ffe6'],mamba:['#3d3d33','#55554a','#26261f','#9a9a86'],python:['#e8c84a','#f7e08a','#c9a227','#fff8dc'],coral:['#e83a30','#222222','#f7c948','#ffffff'],whitesnake:['#f2f2f2','#ffffff','#d9d9d9','#ffb3cd'],greensnake:['#57a639','#8fd14f','#35701f','#eaffd6'],milktea:['#c68b4e','#e8c39a','#8a5a2b','#fff1dd'],watermelon:['#2ea86a','#ff5f7a','#1f7a45','#ffe0e6'],sushi:['#ff8c69','#ffffff','#e85d3f','#fff4ec'],candy:['#ff5f9e','#ffd34d','#3a86ff','#ffffff'],cat:['#f5a623','#fff2df','#d9820f','#ffffff'],panda2:['#222222','#ffffff','#222222','#ffd6e7'],nailong:['#ffd34d','#fff3b0','#f0a500','#ffffff'],xiongda:['#8a5a2b','#c68b4e','#5c3a17','#ffe8cc'],sponge:['#ffe135','#fff7ae','#e8c400','#ffffff'],patrick:['#ff9ecb','#ffc7e0','#e87aae','#fff0f7'],ultraman:['#e83a30','#c0c8d0','#b02020','#ffffff'],pikachu:['#ffd91a','#fff3b0','#e8b400','#ffffff']};
+  var skin=SKINS.corn;var faceImg=new Image();faceImg.src='data:image/jpeg;base64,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';var useFace=false;window.snakeUseFace=function(){useFace=true;};
+  var bots=[];
+  function makeBots(){
+    bots=[
+      {name:'眼镜王蛇',skin:SKINS.kingcobra,pts:[],angle:2.5,ta:2.5,score:0},
+      {name:'竹叶青',skin:SKINS.bamboo,pts:[],angle:-1,ta:-1,score:0},
+    ];
+    bots.forEach(function(b,bi){
+      for(var i=0;i<50;i++)b.pts.push({x:120+bi*560-i*2,y:90+bi*300});
+    });
+  }
+  makeBots();
+  var SPECIES=[['眼镜王蛇','kingcobra'],['银环蛇','krait'],['竹叶青','bamboo'],['黑曼巴','mamba'],['黄金蟒','python'],['珊瑚蛇','coral'],['白蛇','whitesnake'],['翠青蛇','greensnake'],['玉米蛇','corn']];
+  function spawnBot(){
+    var sp=SPECIES[Math.floor(Math.random()*SPECIES.length)];
+    var b={name:sp[0],skin:SKINS[sp[1]],pts:[],angle:Math.random()*6.28,ta:0,score:0};
+    b.ta=b.angle;
+    var edge=Math.floor(Math.random()*4),bx,by;
+    if(edge===0){bx=60;by=60+Math.random()*480;}
+    else if(edge===1){bx=W-60;by=60+Math.random()*480;}
+    else if(edge===2){bx=60+Math.random()*880;by=60;}
+    else{bx=60+Math.random()*880;by=H-60;}
+    for(var i=0;i<50;i++)b.pts.push({x:bx-i*2,y:by});
+    bots.push(b);
+  }
+  setInterval(function(){if(running&&bots.length<2)spawnBot();},2000);
+  window.snakeSetSkin=function(k){skin=SKINS[k];if(!running)draw();};
+  window.snakeSetAngle=function(a){targetAngle=a;};
+  function place(){food={x:40+Math.random()*(W-80),y:40+Math.random()*(H-80)};}
+  function board(){
+    var left=Math.max(0,Math.ceil((endAt-Date.now())/1000));
+    var rows=[['你',score]].concat(bots.map(function(b){return [b.name,b.score];}));
+    rows.sort(function(a,b){return b[1]-a[1];});
+    document.getElementById('snakeScore').textContent='⏱ '+left+'s · 你的得分 '+score;
+    return left;
+  }
+  var bgDots=[];
+  for(var i=0;i<140;i++)bgDots.push({x:Math.random()*1000,y:Math.random()*600,r:1+Math.random()*3,a:.05+Math.random()*.2});
+  var leaves=[];
+  for(var i=0;i<26;i++)leaves.push({x:Math.random()*1000,y:Math.random()*600,s:8+Math.random()*16,r:Math.random()*6.28});
+  function drawBg(){
+    var g=ctx.createLinearGradient(0,0,1000,600);
+    g.addColorStop(0,'#0d2b1a');g.addColorStop(.5,'#123a22');g.addColorStop(1,'#081c10');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle='rgba(255,255,255,.045)';ctx.lineWidth=1;
+    for(var x=0;x<=W;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+    for(var y=0;y<=H;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+    leaves.forEach(function(l){
+      ctx.save();ctx.translate(l.x,l.y);ctx.rotate(l.r);
+      ctx.fillStyle='rgba(46,168,106,.16)';
+      ctx.beginPath();ctx.ellipse(0,0,l.s,l.s*.45,0,0,7);ctx.fill();ctx.restore();
+    });
+    bgDots.forEach(function(d){
+      ctx.fillStyle='rgba(255,240,180,'+d.a+')';
+      ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,7);ctx.fill();
+    });
+    var v=ctx.createRadialGradient(500,300,220,500,300,640);
+    v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.5)');
+    ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
+  }
+  function draw(){
+    drawBg();
+    ctx.font='34px serif';ctx.fillText('💗',food.x-17,food.y+12);
+    candies.forEach(function(c){ctx.fillText(c.e,c.x-17,c.y+12);});
+    pellets.forEach(function(c){ctx.fillStyle=c.color;ctx.beginPath();ctx.arc(c.x,c.y,7,0,7);ctx.fill();ctx.fillStyle='rgba(255,255,255,.7)';ctx.beginPath();ctx.arc(c.x-2,c.y-2,2.5,0,7);ctx.fill();});
+    bots.forEach(function(b){
+      for(var i=b.pts.length-1;i>=0;i--){
+        var p=b.pts[i],r=i===0?18:17-(i/b.pts.length)*6;
+        var g=ctx.createRadialGradient(p.x-5,p.y-7,3,p.x,p.y,r+3);
+        g.addColorStop(0,b.skin[3]);g.addColorStop(.35,i===0?b.skin[0]:(Math.floor(i/6)%2?b.skin[1]:b.skin[2]));g.addColorStop(1,b.skin[2]);
+        ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);ctx.fill();
+      }
+      ctx.fillStyle='rgba(255,255,255,.85)';ctx.font='15px sans-serif';ctx.textAlign='center';
+      ctx.fillText(b.name,b.pts[0].x,b.pts[0].y-28);ctx.textAlign='left';
+    });
+    for(var i=pts.length-1;i>=0;i--){
+      var p=pts[i],r=i===0?20:19-(i/pts.length)*7;
+      ctx.save();ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=8;ctx.shadowOffsetY=4;
+      var g=ctx.createRadialGradient(p.x-6,p.y-8,4,p.x,p.y,r+3);
+      g.addColorStop(0,skin[3]);g.addColorStop(.35,i===0?skin[0]:(Math.floor(i/6)%2?skin[1]:skin[2]));g.addColorStop(1,skin[2]);
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);ctx.fill();ctx.restore();
+      ctx.strokeStyle='rgba(0,0,0,.18)';ctx.beginPath();ctx.arc(p.x,p.y,r*.65,0.3,2.8);ctx.stroke();
+    }
+    var h=pts[0];
+    if(useFace&&faceImg.complete){
+      ctx.save();ctx.beginPath();ctx.arc(h.x,h.y,22,0,7);ctx.clip();
+      ctx.drawImage(faceImg,h.x-22,h.y-22,44,44);ctx.restore();
+      ctx.strokeStyle='#ffd34d';ctx.lineWidth=3;ctx.beginPath();ctx.arc(h.x,h.y,22,0,7);ctx.stroke();
+    }
+    var ex=Math.cos(angle),ey=Math.sin(angle),px=-ey,py=ex;
+    ctx.fillStyle='#fff';
+    ctx.beginPath();ctx.arc(h.x+ex*6+px*8,h.y+ey*6+py*8,5.2,0,7);ctx.arc(h.x+ex*6-px*8,h.y+ey*6-py*8,5.2,0,7);ctx.fill();
+    ctx.fillStyle='#161616';
+    ctx.beginPath();ctx.arc(h.x+ex*7+px*8,h.y+ey*7+py*8,2.6,0,7);ctx.arc(h.x+ex*7-px*8,h.y+ey*7-py*8,2.6,0,7);ctx.fill();
+    if(Math.floor(Date.now()/600)%2===0){
+      ctx.strokeStyle='#e83a6e';ctx.lineWidth=2;
+      var tx=h.x+ex*20,ty=h.y+ey*20;
+      ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(tx+ex*12,ty+ey*12);
+      ctx.moveTo(tx+ex*12,ty+ey*12);ctx.lineTo(tx+ex*18+px*6,ty+ey*18+py*6);
+      ctx.moveTo(tx+ex*12,ty+ey*12);ctx.lineTo(tx+ex*18-px*6,ty+ey*18-py*6);ctx.stroke();
+    }
+  }
+  function step(){
+    var diff=((targetAngle-angle+Math.PI*3)%(Math.PI*2))-Math.PI;
+    angle+=Math.max(-0.09,Math.min(0.09,diff));
+    var h={x:pts[0].x+Math.cos(angle)*3.1,y:pts[0].y+Math.sin(angle)*3.1};
+if(h.x<0)h.x=W;if(h.x>W)h.x=0;if(h.y<0)h.y=H;if(h.y>H)h.y=0;
+    for(var bi=0;bi<bots.length;bi++){
+      var hit=false;
+      for(var pi=0;pi<bots[bi].pts.length;pi+=4){
+        if(Math.hypot(h.x-bots[bi].pts[pi].x,h.y-bots[bi].pts[pi].y)<22){hit=true;break;}
+      }
+      if(hit){
+        running=false;
+        document.getElementById('snakeScore').textContent='💥 撞到'+bots[bi].name+'了！得分 '+score+'，再来一局？';
+        draw();return;
+      }
+    }
+    pts.unshift(h);
+    if(Math.hypot(h.x-food.x,h.y-food.y)<34){
+      score+=10;document.getElementById('snakeScore').textContent='得分 '+score;place();
+      if(Math.random()<.6)candies.push({x:40+Math.random()*(W-80),y:40+Math.random()*(H-80),e:['🍬','🍭','🍫','🧁'][Math.floor(Math.random()*4)]});
+    }else if(pts.length>60+score){pts.pop();}
+    bots=bots.filter(function(b){return !b.dead;});
+    bots.forEach(function(b){
+      for(var pi=8;pi<pts.length;pi+=4){
+        if(Math.hypot(b.pts[0].x-pts[pi].x,b.pts[0].y-pts[pi].y)<30){
+          score+=20;
+          for(var di=0;di<b.pts.length;di+=3)pellets.push({x:b.pts[di].x,y:b.pts[di].y,color:b.skin[1]});
+          document.getElementById('snakeScore').textContent='⚔️ 击杀'+b.name+'！+20 分';
+          b.dead=true;
+          setTimeout(function(){if(running)spawnBot();},2000);
+          break;
+        }
+      }
+      var smart=1.8+(60-Math.max(0,(endAt-Date.now())/1000))*0.03;if(Math.random()<0.01+smart*0.01)b.ta=Math.atan2(food.y-b.pts[0].y,food.x-b.pts[0].x)+(Math.random()-.5)*(1.6-smart*0.3);
+      var bd=((b.ta-b.angle+Math.PI*3)%(Math.PI*2))-Math.PI;
+      b.angle+=Math.max(-0.05,Math.min(0.05,bd));
+      var bh={x:b.pts[0].x+Math.cos(b.angle)*botSpeed,y:b.pts[0].y+Math.sin(b.angle)*botSpeed};
+      if(bh.x<0)bh.x=W;if(bh.x>W)bh.x=0;if(bh.y<0)bh.y=H;if(bh.y>H)bh.y=0;
+      b.pts.unshift(bh);
+      if(Math.hypot(bh.x-food.x,bh.y-food.y)<32){b.score+=10;place();if(b.pts.length<140)b.pts.push(b.pts[b.pts.length-1]);}
+      else if(b.pts.length>50)b.pts.pop();
+      candies=candies.filter(function(c){
+        if(Math.hypot(bh.x-c.x,bh.y-c.y)<32){b.score+=5;return false;}
+        return true;
+      });
+      pellets=pellets.filter(function(c){
+        if(Math.hypot(bh.x-c.x,bh.y-c.y)<32){b.score+=2;if(b.pts.length<160)b.pts.push(b.pts[b.pts.length-1]);return false;}
+        return true;
+      });
+    });
+    pellets=pellets.filter(function(c){
+      if(Math.hypot(h.x-c.x,h.y-c.y)<32){score+=2;pts.push(pts[pts.length-1],pts[pts.length-1]);return false;}
+      return true;
+    });
+    candies=candies.filter(function(c){
+      if(Math.hypot(h.x-c.x,h.y-c.y)<34){score+=5;document.getElementById('snakeScore').textContent='得分 '+score+' 🍬+5';return false;}
+      return true;
+    });
+    draw();
+    var elapsed=60-Math.max(0,(endAt-Date.now())/1000);botSpeed=elapsed<40?1.8+elapsed*0.03:3.0+(elapsed-40)*0.22;
+    if(running&&board()<=0){
+      running=false;
+      var rows=[['你',score]].concat(bots.map(function(b){return [b.name,b.score];}));
+      rows.sort(function(a,b){return b[1]-a[1];});
+      document.getElementById('snakeScore').textContent=(rows[0][0]==='你'?'🏆 你赢了！':'比赛结束，'+rows[0][0]+' 第一')+' · '+rows.map(function(r){return r[0]+' '+r[1];}).join(' · ');
+      return;
+    }
+    if(running)raf=requestAnimationFrame(step);
+  }
+  document.getElementById('snakeStart').onclick=function(){
+    pts=[];for(var i=0;i<60;i++)pts.push({x:400-i*2,y:240});
+    angle=0;targetAngle=0;score=0;candies=[];pellets=[];bots=[];botSpeed=1.8;endAt=Date.now()+60000;setTimeout(function(){if(running)spawnBot();},10000);setTimeout(function(){if(running)spawnBot();},14000);
+    document.getElementById('snakeScore').textContent='得分 0';
+    place();running=true;cancelAnimationFrame(raf);step();
+  };
+  pts=[];for(var i=0;i<60;i++)pts.push({x:400-i*2,y:240});
+  place();draw();
+})();
+</script>
+<script>
+(function(){
+  function check(){
+    var portrait=window.innerHeight>window.innerWidth;
+    document.getElementById('rotateHint').style.display=portrait?'block':'none';
+  }
+  window.addEventListener('resize',check);check();
+})();
+</script>
+<script>
+(function(){
+  var on=false,btn=document.getElementById('rotateBtn');
+  btn.onclick=function(){
+    on=!on;window.snakeRotated=on;
+    var sec=document.getElementById('gameSnake');
+    if(on){
+      sec.style.transform='rotate(90deg)';
+      sec.style.transformOrigin='center center';
+      sec.style.width='92vh';
+      sec.style.margin='38vh auto';
+      btn.textContent='🔄 竖屏';
+    }else{
+      sec.style.transform='';sec.style.width='';sec.style.margin='';
+      btn.textContent='🔄 横屏';
+    }
+  };
+})();
+</script>
+<script>
+(function bindSkins(){
+  document.querySelectorAll('[data-skin]').forEach(function(b){
+    b.onclick=function(){if(window.snakeSetSkin)window.snakeSetSkin(b.dataset.skin);};
+  });
+  var fb=document.getElementById('faceSkin');
+  if(fb)fb.onclick=function(){if(window.snakeUseFace)window.snakeUseFace();};
+})();
+</script>
+<style>
+@media (orientation:landscape){
+  #joystick{position:fixed !important;right:18px;top:50%;transform:translateY(-50%);margin:0 !important;z-index:98}
+}
+</style>
+<script>
+(function(){
+  var t=document.getElementById('tutorialStart');
+  if(t)t.onclick=function(){
+    document.getElementById('snakeTutorial').style.display='none';
+    document.getElementById('snakeStart').click();
+  };
+})();
+</script>
+</body>
+</html>
